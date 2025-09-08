@@ -1,38 +1,640 @@
-.App {
-  text-align: center;
+:root {
+  --bg: #0b1220;
+  --card: #111827;
+  --muted: #9aa4b2;
+  --text: #e5e7eb;
+  --primary: #60a5fa;
+  --primary-strong: #3b82f6;
+  --border: #1f2937;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(56, 189, 248, 0.12), transparent 50%),
+              radial-gradient(1000px 500px at -10% 10%, rgba(99, 102, 241, 0.14), transparent 40%),
+              var(--bg);
+  color: var(--text);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  margin: 0;
+  background: linear-gradient(90deg, #93c5fd, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 860px) {
+  .dashboard {
+    grid-template-columns: 1fr;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+form {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01) 40%) no-repeat,
+              var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+form input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0f172a;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.02s ease;
+}
+
+form input::placeholder {
+  color: #6b7280;
+}
+
+form input:focus {
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.15);
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: linear-gradient(180deg, rgba(59,130,246,0.95), rgba(79,70,229,0.95));
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: transform 0.03s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 22px rgba(59,130,246,0.18);
+}
+
+button[type="submit"]:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 12px 26px rgba(79,70,229,0.25);
+}
+
+button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+/* Suggestions */
+.suggestions-box {
+  margin-top: 0;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.65), rgba(17, 24, 39, 0.75));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.suggestions-box h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  color: #a5b4fc;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.suggestions-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.suggestion-tag {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: white;
+  font-weight: 700;
+  box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255,255,255,0.15);
+  user-select: none;
+}
+
+/* Old Suggestions Theme */
+/*
+/* Category color system for suggestions and badges */
+/*
+[class*="category-"] {
+  text-transform: capitalize;
+}
+
+.suggestion-tag.category-food,
+.category.category-food {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+}
+
+.suggestion-tag.category-groceries,
+.category.category-groceries {
+  background: linear-gradient(135deg, #22c55e, #86efac);
+  color: #0b2e18;
+}
+
+.suggestion-tag.category-transport,
+.category.category-transport {
+  background: linear-gradient(135deg, #06b6d4, #67e8f9);
+  color: #062b32;
+}
+
+.suggestion-tag.category-rent,
+.category.category-rent {
+  background: linear-gradient(135deg, #ef4444, #fca5a5);
+  color: #3a0b0b;
+}
+
+.suggestion-tag.category-entertainment,
+.category.category-entertainment {
+  background: linear-gradient(135deg, #a78bfa, #c4b5fd);
+  color: #291950;
+}
+
+.suggestion-tag.category-bills,
+.category.category-bills {
+  background: linear-gradient(135deg, #f59e0b, #fcd34d);
+  color: #3a2a04;
+}
+
+.suggestion-tag.category-travel,
+.category.category-travel {
+  background: linear-gradient(135deg, #3b82f6, #93c5fd);
+}
+
+.suggestion-tag.category-shopping,
+.category.category-shopping {
+  background: linear-gradient(135deg, #ec4899, #f9a8d4);
+  color: #3a0f25;
+}
+
+.suggestion-tag.category-health,
+.category.category-health {
+  background: linear-gradient(135deg, #10b981, #34d399);
+}
+
+.suggestion-tag.category-education,
+.category.category-education {
+  background: linear-gradient(135deg, #14b8a6, #5eead4);
+}
+.suggestion-tag.category-unknown,
+.category.category-unknown {
+  background: linear-gradient(135deg, #64748b, #94a3b8);
+  color: #0b1220;
+}
+*/
+
+/* New Suggestion Theme */
+
+/* Existing transaction suggestion/badge colors remain the same */
+[class*="category-"] {
+  text-transform: capitalize;
+}
+
+.suggestion-tag.category-food,
+.category.category-food {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+}
+
+.suggestion-tag.category-groceries,
+.category.category-groceries {
+  background: linear-gradient(135deg, #22c55e, #86efac);
+  color: #0b2e18;
+}
+
+.suggestion-tag.category-transport,
+.category.category-transport {
+  background: linear-gradient(135deg, #06b6d4, #67e8f9);
+  color: #062b32;
+}
+
+.suggestion-tag.category-rent,
+.category.category-rent {
+  background: linear-gradient(135deg, #ef4444, #fca5a5);
+  color: #3a0b0b;
+}
+
+.suggestion-tag.category-entertainment,
+.category.category-entertainment {
+  background: linear-gradient(135deg, #a78bfa, #c4b5fd);
+  color: #291950;
+}
+
+.suggestion-tag.category-bills,
+.category.category-bills {
+  background: linear-gradient(135deg, #f59e0b, #fcd34d);
+  color: #3a2a04;
+}
+
+.suggestion-tag.category-travel,
+.category.category-travel {
+  background: linear-gradient(135deg, #3b82f6, #93c5fd);
+}
+
+.suggestion-tag.category-shopping,
+.category.category-shopping {
+  background: linear-gradient(135deg, #ec4899, #f9a8d4);
+  color: #3a0f25;
+}
+
+.suggestion-tag.category-health,
+.category.category-health {
+  background: linear-gradient(135deg, #10b981, #34d399);
+}
+
+.suggestion-tag.category-education,
+.category.category-education {
+  background: linear-gradient(135deg, #14b8a6, #5eead4);
+}
+
+.suggestion-tag.category-unknown,
+.category.category-unknown {
+  background: linear-gradient(135deg, #64748b, #94a3b8);
+  color: #0b1220;
+}
+
+/* -------------------------------------------- */
+/* Top-3 ML Suggestions: distinct theme & style */
+.top-suggestion-tag {
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.1s ease, filter 0.2s ease;
+}
+
+/* Distinct gradient colors for top suggestions */
+.top-suggestion-tag.category-food {
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+}
+
+.top-suggestion-tag.category-groceries {
+  background: linear-gradient(135deg, #76b852, #8DC26F);
+}
+
+.top-suggestion-tag.category-transport {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+}
+
+.top-suggestion-tag.category-rent {
+  background: linear-gradient(135deg, #ff4e50, #f9d423);
+}
+
+.top-suggestion-tag.category-entertainment {
+  background: linear-gradient(135deg, #f953c6, #b91d73);
+}
+
+.top-suggestion-tag.category-bills {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+}
+
+.top-suggestion-tag.category-travel {
+  background: linear-gradient(135deg, #43cea2, #185a9d);
+}
+
+.top-suggestion-tag.category-shopping {
+  background: linear-gradient(135deg, #f953c6, #b91d73);
+}
+
+.top-suggestion-tag.category-health {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+.top-suggestion-tag.category-education {
+  background: linear-gradient(135deg, #396afc, #2948ff);
+}
+
+.top-suggestion-tag.category-unknown {
+  background: linear-gradient(135deg, #8e9eab, #eef2f3);
+  color: #0b1220;
+}
+
+/* Hover effect */
+.top-suggestion-tag:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* Optional: Floating card effect for top suggestions */
+.top-suggestions-card {
+  margin-bottom: 18px;
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(24,24,27,0.75), rgba(17,24,39,0.85));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.top-suggestions-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.45);
+}
+
+.top-suggestions-card h3 {
+  margin-bottom: 12px;
+  color: #a5b4fc;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.2px;
+}
+
+
+/* Transactions section */
+.transactions-section {
+  margin-top: 22px;
+}
+
+.transactions-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #c7d2fe;
+  letter-spacing: 0.2px;
+}
+
+.transaction-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 680px) {
+  .transaction-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.transaction-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(17,24,39,0.7), rgba(17,24,39,0.55));
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  transition: transform 0.06s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-list li:hover {
+  transform: translateY(-1px);
+  border-color: rgba(99,102,241,0.35);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+}
+
+.transaction-list li > span:first-child {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 4px;
+  color: var(--text);
+  min-width: 0;
+}
+
+.transaction-list li > span:first-child strong {
+  font-weight: 800;
+}
+
+.transaction-list li .amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.category {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+/* Utility: subtle divider card to wrap suggestions near form if needed */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+
+.hover-suggestions {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+}
+
+.suggestion-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: linear-gradient(135deg,#60a5fa,#3b82f6);
   color: white;
+  cursor: pointer;
+  font-size: 0.85rem;
 }
 
-.App-link {
-  color: #61dafb;
+.suggestion-btn:hover {
+  opacity: 0.85;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.category-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.delete-btn {
+  padding: 2px 6px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  color: white;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: bold;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.delete-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+/* Wallet */
+
+/* Wallet Box */
+.wallet-box {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wallet-box input {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  width: 120px;
+  background: #0f172a;
+  color: var(--text);
+  outline: none;
+}
+
+.wallet-box button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+/* Delete Button for transactions */
+.delete-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: none;
+  background: #ef4444;
+  color: white;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.delete-btn:hover {
+  opacity: 0.85;
+}
+
+/* Advice / Messages Box */
+.messages-box {
+  background-color: #f0f8ff;
+  border-left: 5px solid #0077b6;
+  padding: 15px 20px;
+  margin: 20px 0;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.messages-box h3 {
+  margin-top: 0;
+  color: #0077b6;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.messages-box ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 10px;
+}
+
+.messages-box ul li {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s ease;
+}
+
+/* Hover effect */
+.messages-box ul li:hover {
+  transform: translateX(5px);
+}
+
+/* Different types of advice */
+.message-tip {
+  background-color: #e6f2ff;
+  color: #03045e;
+}
+
+.message-warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.message-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Toast Advice Notification */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 280px;
+  max-width: 400px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  font-weight: 600;
+  z-index: 9999;
+  text-align: center;
+  animation: slideIn 0.3s ease-out, fadeOut 0.5s ease-in 4.5s forwards;
+}
+
+/* Colors */
+.toast.tip { background-color: #e6f2ff; color: #03045e; border-left: 4px solid #0077b6; }
+.toast.warning { background-color: #fff3cd; color: #856404; border-left: 4px solid #f59e0b; }
+.toast.danger { background-color: #f8d7da; color: #721c24; border-left: 4px solid #ef4444; }
+
+/* Animations */
+@keyframes slideIn {
+  from { transform: translate(-50%, -50px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+@keyframes fadeOut {
+  to { opacity: 0; transform: translate(-50%, -20px); }
 }
